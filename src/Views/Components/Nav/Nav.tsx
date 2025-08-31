@@ -4,14 +4,11 @@ import { Link, NavLink } from 'react-router-dom'
 const styles = require('./Nav.css')
 import { MenuContainer } from './Container'
 import { ApiContent } from '../../../App/context'
-const logo = require('../../../assets/images/logo.svg')
-import { pageNames } from '../../../App/pathParams'
-
+import { RenderMenu } from './RenderProps'
 interface ResponseTypes {
-	data?: {
-		userId: string
-	}
+	data?: object
 }
+
 class Nav extends React.Component {
 	static contextType = ApiContent
 
@@ -22,33 +19,16 @@ class Nav extends React.Component {
 		this.response = this.catalogObj.getMenuData()
 	}
 
-	// @todo render menu
-	renderMenu = () => {
-		
-	}
-
 	render() {
-		const { userId } = this.response.data ? this.response.data : ''
-
+		const response = this.response ? this.response : ''
 		return (
-			<header className={styles.navigation}>
-				<Link to={`${pageNames.home}`} className={styles.logo}>
-					<img src={logo} alt="Logo" />
-					<span>Sample site</span>
-				</Link>
-				<ul className={styles.menu}>
-					<li>
-						<NavLink to={`${pageNames.about}`} activeClassName={styles.active}>
-							About - {userId}
-						</NavLink>
-					</li>
-					<li>
-						<NavLink to={`${pageNames.article}`} activeClassName={styles.active}>
-							Article
-						</NavLink>
-					</li>
+			<nav className={styles.mainNavbar}>
+				<ul className={styles.mainMenu}>
+					<div className={`${styles.menuBarWrapper} container`}>
+						<RenderMenu data={response} />
+					</div>
 				</ul>
-			</header>
+			</nav>
 		)
 	}
 }

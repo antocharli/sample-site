@@ -1,7 +1,6 @@
 const pageNames = {
     home: '/',
-    about: '/about',
-    article: '/article',
+    category: '/category',
 }
 
 const pathParams = [
@@ -10,13 +9,9 @@ const pathParams = [
         pageName: 'Home',
     },
     {
-        path: pageNames.about,
-        pageName: 'About',
+        path: `${pageNames.category}/:categoryId`,
+        pageName: 'Category',
     },
-    {
-        path: pageNames.article,
-        pageName: 'Article',
-    }
 ]
 
 export default pathParams
